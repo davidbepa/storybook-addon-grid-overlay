@@ -1,4 +1,3 @@
-import { global } from '@storybook/global';
 import type {
   Renderer,
   PartialStoryFn as StoryFunction,
@@ -46,7 +45,7 @@ function displayGridOverlay({
 }: DisplayGridOverlayState) {
   const rootElement = document.getElementById('storybook-root').parentElement;
 
-  let styleElement = global.document.getElementById(`addon-grid-overlay`);
+  let styleElement = document.getElementById(`addon-grid-overlay`);
   let overlayElement =
     rootElement.querySelector<HTMLDivElement>(`.sb-grid-overlay`);
 
@@ -59,9 +58,9 @@ function displayGridOverlay({
   let columnCount = getColumnCount(columns);
 
   if (!styleElement) {
-    styleElement = global.document.createElement('style');
+    styleElement = document.createElement('style');
     styleElement.setAttribute('id', 'addon-grid-overlay');
-    global.document.head.appendChild(styleElement);
+    document.head.appendChild(styleElement);
   }
 
   styleElement.innerHTML = gridCSS({
@@ -71,10 +70,10 @@ function displayGridOverlay({
   });
 
   if (!overlayElement) {
-    overlayElement = global.document.createElement('div');
+    overlayElement = document.createElement('div');
     overlayElement.classList.add('sb-grid-overlay');
 
-    const grid = global.document.createElement('div');
+    const grid = document.createElement('div');
     grid.classList.add('sb-grid-overlay__grid');
 
     overlayElement.appendChild(grid);
@@ -82,7 +81,7 @@ function displayGridOverlay({
     Array.from({
       length: columnCount as number
     }).forEach(() => {
-      const column = global.document.createElement('div');
+      const column = document.createElement('div');
       column.classList.add('sb-grid-overlay__column');
       grid.appendChild(column);
     });

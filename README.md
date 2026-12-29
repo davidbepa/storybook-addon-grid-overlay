@@ -8,6 +8,8 @@ With this package, you can define custom grid settings, such as grid max size, c
 
 ## Installation
 
+Requires Storybook 10 or 11.
+
 Using npm:
 
 ```bash
@@ -20,10 +22,10 @@ Using yarn:
 yarn add storybook-addon-grid-overlay --dev
 ```
 
-Add the following to your _.storybook/main.js_ exports:
+Add the following to your _.storybook/main.js_:
 
 ```js
-module.exports = {
+export default {
   addons: ['storybook-addon-grid-overlay']
 };
 ```

@@ -1,6 +1,6 @@
 import React, { memo, useCallback, useEffect } from 'react';
 import { useGlobals, useStorybookApi } from 'storybook/manager-api';
-import { IconButton } from 'storybook/internal/components';
+import { ToggleButton } from 'storybook/internal/components';
 import { GridIcon } from '@storybook/icons';
 import { ADDON_ID, PARAM_KEY, TOOL_ID } from './constants';
 
@@ -27,13 +27,15 @@ export const Tool = memo(function GridOverlaySelector() {
   }, [toggleMyTool, api]);
 
   return (
-    <IconButton
+    <ToggleButton
       key={TOOL_ID}
-      active={isActive}
-      title="Apply a grid to the preview"
+      variant="ghost"
+      padding="small"
+      pressed={isActive}
+      ariaLabel="Apply a grid to the preview"
       onClick={toggleMyTool}
     >
       <GridIcon />
-    </IconButton>
+    </ToggleButton>
   );
 });
